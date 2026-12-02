@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Full Menu | Mandhi Hutt</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Josefin+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #050914;
+            color: #E8DFD0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        header {
+            width: 100%;
+            min-height: 75px;
+            background-color: #050914;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 7%;
+            border-bottom: 1px solid rgba(232, 165, 75, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #E8A54B;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #E8DFD0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #E8A54B;
+        }
+
+        .reserve-btn {
+            background-color: #B88746;
+            color: #050914;
+            padding: 12px 22px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .reserve-btn:hover {
+            background-color: #FF8C42;
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #E8A54B;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .menu-hero {
+            height: 350px;
+            background:
+                linear-gradient(rgba(5, 9, 20, 0.78), rgba(5, 9, 20, 0.85)),
+                url("https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 55px;
+            color: #E8A54B;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            color: #E8DFD0;
+            line-height: 1.8;
+        }
+
+        .hero-content span {
+            display: block;
+            color: #B88746;
+            font-size: 13px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+
+        /* ================= MENU SECTION ================= */
+
+        .full-menu {
+            padding: 80px 7%;
+        }
+
+        .main-heading {
+            text-align: center;
+            margin-bottom: 65px;
+        }
+
+        .main-heading span {
+            color: #B88746;
+            font-size: 13px;
+            letter-spacing: 4px;
+        }
+
+        .main-heading h2 {
+            font-family: 'Josefin Sans', sans-serif;
+            color: #E8A54B;
+            font-size: 38px;
+            margin-top: 12px;
+        }
+
+        .main-heading p {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+
+        /* ================= CATEGORY ================= */
+
+        .menu-category {
+            margin-bottom: 75px;
+        }
+
+        .category-heading {
+            margin-bottom: 30px;
+        }
+
+        .category-heading h2 {
+            font-family: 'Josefin Sans', sans-serif;
+            color: #E8A54B;
+            font-size: 30px;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .category-heading .line {
+            width: 85px;
+            height: 3px;
+            background-color: #B88746;
+            border-radius: 5px;
+        }
+
+
+        /* ================= FOOD CARDS ================= */
+
+        .food-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .food-card {
+            background-color: #101827;
+            border: 1px solid rgba(184, 135, 70, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+            border-color: #E8A54B;
+            box-shadow: 0 10px 30px rgba(232, 165, 75, 0.15);
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .food-details {
+            padding: 20px;
+        }
+
+        .food-details h3 {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 19px;
+            color: #E8DFD0;
+            margin-bottom: 12px;
+            min-height: 25px;
+        }
+
+        .food-details p {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .food-price {
+            color: #E8A54B;
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+
+        /* BACK TO HOME BUTTON */
+
+.back-home {
+    text-align: center;
+    padding: 20px 0 60px;
+}
+
+.back-home a {
+    display: inline-block;
+    padding: 13px 30px;
+    background-color: #B88746;
+    color: #050914;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.back-home a:hover {
+    background-color: #FF8C42;
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(232, 165, 75, 0.3);
+}
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background-color: #080E1B;
+            padding: 65px 7% 20px;
+            border-top: 1px solid rgba(232, 165, 75, 0.2);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+            gap: 40px;
+            margin-bottom: 45px;
+        }
+
+        .footer-col h2 {
+            font-family: 'Josefin Sans', sans-serif;
+            color: #E8A54B;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h3 {
+            font-family: 'Josefin Sans', sans-serif;
+            color: #E8A54B;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            font-size: 13px;
+            color: #aaa;
+            line-height: 2;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #E8A54B;
+            padding-left: 5px;
+        }
+
+        .footer-map {
+            width: 100%;
+            height: 180px;
+            margin-top: 15px;
+            border: 2px solid #B88746;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .footer-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .map-link {
+            color: #E8A54B !important;
+            margin-top: 12px;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            color: #888;
+            font-size: 12px;
+        }
+
+
+        /* ================= TABLET ================= */
+
+        @media (min-width: 427px) and (max-width: 768px) {
+
+            header {
+                padding: 15px 4%;
+            }
+
+            nav {
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .reserve-btn {
+                padding: 10px;
+            }
+
+            .food-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .full-menu {
+                padding: 65px 5%;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 426px) {
+
+            header {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background-color: #080E1B;
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                padding: 15px 0;
+                border-top: 1px solid #B88746;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                width: 100%;
+                text-align: center;
+                padding: 14px;
+                font-size: 14px;
+            }
+
+            .reserve-btn {
+                width: auto;
+                margin-top: 10px;
+            }
+
+            .menu-hero {
+                height: 280px;
+            }
+
+            .hero-content h1 {
+                font-size: 34px;
+            }
+
+            .hero-content p {
+                font-size: 13px;
+            }
+
+            .hero-content span {
+                font-size: 11px;
+            }
+
+            .full-menu {
+                padding: 55px 5%;
+            }
+
+            .main-heading {
+                margin-bottom: 45px;
+            }
+
+            .main-heading h2 {
+                font-size: 30px;
+            }
+
+            .category-heading h2 {
+                font-size: 25px;
+            }
+
+            .food-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .food-card img {
+                height: 125px;
+            }
+
+            .food-details {
+                padding: 12px;
+            }
+
+            .food-details h3 {
+                font-size: 15px;
+                min-height: 35px;
+            }
+
+            .food-details p {
+                font-size: 10px;
+            }
+
+            .food-price {
+                font-size: 16px;
+            }
+
+            .menu-category {
+                margin-bottom: 50px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            footer {
+                padding: 45px 6% 20px;
+            }
+        }
+
+
+        /* ================= SMALL MOBILE ================= */
+
+        @media (max-width: 350px) {
+
+            .food-container {
+                grid-template-columns: 1fr;
+            }
+
+            .food-card img {
+                height: 190px;
+            }
+
+            .hero-content h1 {
+                font-size: 29px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <!-- <header>
+
+        <a href="index.html" class="logo">
+            Mandhi <span>Hutt</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="navbar">
+
+            <a href="index.html">Home</a>
+
+            <a href="#menu">Menu</a>
+
+            <a href="index.html#about">About</a>
+
+            <a href="index.html#gallery">Gallery</a>
+
+            <a href="index.html#contact">Contact</a>
+
+            <a href="index.html#reservation" class="reserve-btn">
+                Reserve a Table
+            </a>
+
+        </nav>
+
+    </header> -->
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="menu-hero">
+
+        <div class="hero-content">
+
+            <!-- <span>WELCOME TO MANDHI HUT</span> -->
+
+            <h1>OUR FULL MENU</h1>
+
+            <p>
+                Discover the authentic taste of Arabian cuisine
+                <br>
+                at Mandhi Hut.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FULL MENU ================= -->
+
+    <section class="full-menu" id="menu">
+
+        <div class="main-heading">
+
+            <span>FRESH • DELICIOUS • AUTHENTIC</span>
+
+            <h2>Explore Our Delicious Menu</h2>
+
+            <p>
+                Prepared with passion, served with love.
+            </p>
+
+        </div>
+
+
+        <!-- JavaScript displays all food categories here -->
+
+        <div id="menuContent"></div>
+
+
+
+        <!-- BACK TO HOME BUTTON -->
+
+<div class="back-home">
+
+    <a href="index.html">
+        ← Back to Home
+    </a>
+
+</div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <!-- ABOUT -->
+
+            <div class="footer-col">
+
+                <h2>Mandhi <span>Hutt</span></h2>
+
+                <p>
+                    Experience the finest Arabian traditions
+                    with delicious Mandhi, Alfaham and
+                    authentic flavours at Mandhi Hut.
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="footer-col">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+
+                <a href="#menu">Full Menu</a>
+
+                <a href="index.html#about">About Us</a>
+
+                <a href="index.html#gallery">Gallery</a>
+
+                <a href="index.html#reservation">Reservation</a>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div class="footer-col">
+
+                <h3>Contact Us</h3>
+
+                <p>Phone: 9605100017</p>
+
+                <p>Email: mandhihut@gmail.com</p>
+
+                <p>
+                    Tirur Manjeri Road,
+                    Othukkungal – Manoor,
+                    Malappuram, Kerala.
+                </p>
+
+                <a href="https://maps.app.goo.gl/P3pBQ8o7oih9CVp59?g_st=ic"
+                    target="_blank" class="map-link">
+                    View on Google Maps →
+                </a>
+
+            </div>
+
+
+            <!-- LOCATION MAP -->
+
+            <div class="footer-col">
+
+                <h3>Our Location</h3>
+
+                <div class="footer-map">
+
+                    <iframe
+                        src="https://maps.google.com/maps?q=Othukkungal%2C%20Malappuram%2C%20Kerala&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            <p>
+                © 2026 Mandhi Hutt. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        // FOOD MENU DATA
+
+        const menuData = [
+
+            {
+                category: "MANDHI ITEMS",
+                items: [
+                    ["Chicken Mandhi", "https://img.magnific.com/free-photo/whole-chicken-grill-served-with-rice-garnish-white-plate_114579-873.jpg?semt=ais_hybrid&w=740&q=80", 170],
+                    ["Alfaham Mandhi", "https://b.zmtcdn.com/data/dish_photos/904/0574170d0578de666eeb9a92ff0ff904.jpg", 200],
+                    ["Chicken Pollichathu Mandhi", "Photos/pollichath.PNG", 210],
+                    ["Peri Peri Mandhi", "https://mandimanzil.com/wp-content/uploads/2025/04/5444.jpg.webp", 210],
+                    ["Honey Mandhi", "Photos/Honey.PNG", 220],
+                    ["Alfaham Kondattam Mandhi", "Photos/kondattam.PNG", 220]
+                ]
+            },
+
+            {
+                category: "CHICKEN",
+                items: [
+                    ["Alfaham", "https://upload.wikimedia.org/wikipedia/commons/9/9d/Al-faham%2C_Ceylon_Bake_house%2C_Marine_drive_Kochi%2C_Kerala.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original", 130],
+                    ["Chicken Pollichathu", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSYiwd8vf8J7xyv_r3uJQytlDoivut2YaoLzDsXWX_Uw&s=10", 140],
+                    ["Peri Peri Alfaham", "https://i.pinimg.com/736x/76/79/ee/7679eecba8a19762bcc7c6c508e28e4c.jpg", 140],
+                    ["Honey Alfaham", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZBzOFImtCPwScbmp19SZekoKD5CpDTugg0bSMA-FQSA&s=10", 150],
+                    ["Alfaham Kondattam", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFTQgZV0tv7f1zBUUao8-o6lNjnSONJSerY10wwmxdOQ&s=10", 150],
+                    ["Chicken 65", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCLCMBqpPbGixWKafeh4aLsKpnUUGImPgc4YpeLwtTog&s=10", 110]
+                ]
+            },
+
+            {
+                category: "OTHER RICES",
+                items: [
+                    ["Chicken Fried Rice", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyYpWKDEttrNi9UU_DH0LBJ0yAyFaCWQK0QLgzJgrqvQ&s=10", 150],
+                    ["Egg Fried Rice", "https://www.sharmispassions.com/wp-content/uploads/2013/04/EggFriedRice4-500x500.jpg", 130],
+                    ["Vegetable Fried Rice", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC_ROlizO6oNFAx3uIOd_tLvTfkEuIWl_DCzCiOeOVxfXXR_6GMKoXrvEu&s=10", 100],
+                    ["Ghee Rice", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1K3QOFqRMsYPgx1oNgfNzCdqwhQ3xfxzpY-Bk3WcKDw&s=10", 60]
+                ]
+            },
+
+            {
+                category: "BREADS",
+                items: [
+                    ["Porotta", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLYq9wWus1BFSDSowR3v6C_RHHILSOUHwgR7kpDirRCcf-no1jJ76oX1w_&s=10", 15],
+                    ["Nool Porotta", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3mVasqPJhJgEnmIhL2InMA8RizVqNZvpxaLIPxtbC3aR9A9_I7lE4tig&s=10", 18],
+                    ["Tandoori Rotti", "https://www.cookwithmanali.com/wp-content/uploads/2021/07/Tandoori-Roti.jpg", 20],
+                    ["Yemen Rotti", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQoYk02OHDaTVEYn-zoGy6EiLfsEFSLviRKOYLHaO_ahw0wheMPznaQCQ&s=10", 15],
+                    ["Chappathi", "https://i.pinimg.com/736x/2a/27/09/2a27096c2010304ec371e3ee9371a070.jpg", 10]
+                ]
+            },
+
+            {
+                category: "BEEF ITEMS",
+                items: [
+                    ["Beef Kondattam", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9azKmfHscV1AviwIaAqEw5PwvOpltJPGhVH0Z6NcSIMh6qeSVSPpHs1Y&s=10", 190],
+                    ["Beef Chilly", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMDVfPFkEekrwrH6AbZXjegv0iwPp-lQeQ4w3Ug_Dwmw&s=10", 140],
+                    ["Beef Pollichathu", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjeAhPCBwUE0dIr-u67IpSHpszOELFFpQR1lggo4BOQSDbmOQaclqWiwM&s=10", 140]
+                ]
+            },
+
+            {
+                category: "GRAVY ITEMS",
+                items: [
+                    ["Butter Chicken", "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/07/chicken-butter-masala-recipe.jpg", 180],
+                    ["Hyderabadi Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvhLVMnNq3dXpmdLCF3aR7Rjxx2JvYAWbE8H_U1lWJbLfumbVAQhppmp4C&s=10", 180],
+                    ["Kadai Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSebLaGHNr7eDQFUTq6JSDQMd0xXO7gg-l7rRD1eoO5m8KIfgNziISwyw&s=10", 180],
+                    ["Pepper Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPbYuE7sKy555_5Fd1OUIG3yz9Oex4iZyE64Y-rz09RA&s=10", 180],
+                    ["Malabari Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnliLlj_if2UTt6ODCZw4ARZXzne5K7_pd7Fyc8EYzDg&s=10", 180],
+                    ["Chilly Gravy", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBSMu117oasyjLF9l81wt5OVULxON0XDvs1b5Vi3p3Gw&s=10", 170],
+                    ["Garlic Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNC_2NEYs3NA8t44sDjJC2wAmVXa0uLTfeo_1GaEB8SvrBZ05A9qb_IU4x&s=10", 170],
+                    ["Ginger Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7DwyO6rGfCES8Hcde4UoJZPt669uz5VEc5AihRgPTO0pdGBLof__gROw&s=10", 170],
+                    ["Chicken Kondattam", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCzQB8XAu1Bd5tv_hSPIRhdxfkig5_hCWR_UC_4IVxRhC9w-eAVv7RpU1D&s=10", 170]
+                ]
+            },
+
+            {
+                category: "NON-VEG GRAVY'S",
+                items: [
+                    ["Gobi Manchurian", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6HkJEVOIS2UX8p3ZarJhnsvSxdu4uM6wmzF7efd1u2w&s=10", 100],
+                    ["Vegetable Kuruma", "https://myfoodstory.com/wp-content/uploads/2019/06/tastiest-vegetable-korma-curry-3.jpg", 100],
+                    ["Vegetable Masala", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR6sucMeoaTvonYWn3gWDL4ivR0Ign-47DvGEG_TRLSQ&s=10", 100]
+                ]
+            },
+
+            {
+                category: "DRY FRY'S",
+                items: [
+                    ["Chicken 65", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCLCMBqpPbGixWKafeh4aLsKpnUUGImPgc4YpeLwtTog&s=10", 110],
+                    ["Beef Chilly", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMDVfPFkEekrwrH6AbZXjegv0iwPp-lQeQ4w3Ug_Dwmw&s=10", 140]
+                ]
+            },
+
+            {
+                category: "COMBO SET",
+                items: [
+                    ["Porotta with gravy", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9ZmJex6986ks5KpcVLs6ls5lzflW8ByAog_ZXc_1MRw&s=10", 130],
+                ]
+            }
+
+        ];
+
+
+        // DISPLAY MENU CATEGORIES AND FOOD CARDS
+
+        const menuContent = document.getElementById("menuContent");
+
+        menuData.forEach(category => {
+
+            let categoryHTML = `
+
+                <div class="menu-category">
+
+                    <div class="category-heading">
+
+                        <h2>${category.category}</h2>
+
+                        <div class="line"></div>
+
+                    </div>
+
+                    <div class="food-container">
+
+            `;
+
+
+            category.items.forEach(item => {
+
+                categoryHTML += `
+
+                    <div class="food-card">
+
+                        <img
+                            src="${item[1]}"
+                            alt="${item[0]}"
+                            loading="lazy"
+                            onerror="this.src='https://placehold.co/600x400/101827/E8A54B?text=Mandhi+Hutt'"
+                        >
+
+                        <div class="food-details">
+
+                            <h3>${item[0]}</h3>
+
+                            <div class="food-price">₹${item[2]}</div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+
+            categoryHTML += `
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            menuContent.innerHTML += categoryHTML;
+
+        });
+
+
+
+        // MOBILE HAMBURGER MENU
+
+        const menuToggle = document.getElementById("menuToggle");
+
+        const navbar = document.getElementById("navbar");
+
+        menuToggle.addEventListener("click", function () {
+
+            navbar.classList.toggle("active");
+
+            const isOpen = navbar.classList.contains("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.innerHTML = isOpen ? "&times;" : "☰";
+
+        });
+
+
+        // CLOSE NAVBAR AFTER CLICKING A LINK
+
+        document.querySelectorAll("#navbar a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navbar.classList.remove("active");
+
+                menuToggle.innerHTML = "☰";
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

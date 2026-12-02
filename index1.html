@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Oops - Mandhi Hutt</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #100b09, #24110a, #080808);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+
+            padding: 55px 35px;
+
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 25px;
+
+            backdrop-filter: blur(15px);
+
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+
+            animation: appear 1s ease;
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+
+            animation: shake 2s infinite;
+        }
+
+        h1 {
+            font-family: "Oswald", sans-serif;
+            font-size: 65px;
+            letter-spacing: 4px;
+
+            color: #ff5e00;
+
+            text-shadow: 0 0 20px rgba(255, 80, 0, 0.5);
+
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #d5d5d5;
+
+            letter-spacing: 1.5px;
+            line-height: 1.8;
+
+            margin-bottom: 35px;
+        }
+
+        .order-text {
+            font-size: 16px;
+            color: #eeeeee;
+        }
+
+        .span2 {
+            display: inline-block;
+
+            background: linear-gradient(135deg, #ff8c00, #ff4500);
+
+            color: white;
+
+            padding: 10px 22px;
+
+            border-radius: 30px;
+
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: 1px;
+
+            margin: 10px 0;
+
+            box-shadow: 0 5px 20px rgba(255, 75, 0, 0.3);
+
+            transition: 0.3s;
+        }
+
+        .span2:hover {
+            transform: scale(1.08);
+            box-shadow: 0 5px 25px rgba(255, 75, 0, 0.6);
+        }
+
+        i {
+            display: block;
+            margin-top: 15px;
+
+            color: #ffb36b;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-block;
+
+            margin-top: 45px;
+
+            padding: 13px 35px;
+
+            background: transparent;
+
+            border: 2px solid #ff6500;
+
+            border-radius: 30px;
+
+            color: #ff8a36;
+            text-decoration: none;
+
+            font-size: 15px;
+            font-weight: 600;
+
+            transition: 0.4s;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, #ff8c00, #ff4500);
+
+            color: white;
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 8px 25px rgba(255, 75, 0, 0.4);
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: rotate(0);
+            }
+
+            25% {
+                transform: rotate(-8deg);
+            }
+
+            75% {
+                transform: rotate(8deg);
+            }
+        }
+
+        @media(max-width: 480px) {
+
+            .main-container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 48px;
+            }
+
+            p {
+                font-size: 13px;
+                letter-spacing: 1px;
+            }
+
+            .order-text {
+                font-size: 14px;
+            }
+
+            .span2 {
+                font-size: 17px;
+            }
+
+            .back-btn {
+                margin-top: 35px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <div class="icon">⚠️</div>
+
+        <h1 class="oswald-fonths">
+            Oops.......
+        </h1>
+
+        <p>
+            Unfortunately this is not working Now...
+        </p>
+
+        <div class="order-text">
+
+            Have any orders..? <br><br>
+
+            please call:
+            <span class="span2">9605100017</span>
+
+            <br>
+
+            <i>Thanks for Visit🙂</i>
+
+        </div>
+
+        <a href="index.html" class="back-btn">
+            ← Go back
+        </a>
+
+    </div>
+
+</body>
+</html>
