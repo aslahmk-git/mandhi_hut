@@ -795,6 +795,176 @@ img {
 
 }
 
+/* .delivery {
+    background: #050914;
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.delivery-content {
+    max-width: 900px;
+    margin: auto;
+    padding: 55px 40px;
+
+    background: #101827;
+    border: 1px solid #B88746;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+.delivery-content h2 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 42px;
+    color: #E8A54B;
+    margin-bottom: 20px;
+}
+
+.delivery-content h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 25px;
+    color: #E8DFD0;
+    margin-bottom: 15px;
+}
+
+.delivery-content p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color: #E8DFD0;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.delivery-btn {
+    display: inline-block;
+    background: #E8A54B;
+    color: #050914;
+
+    padding: 13px 35px;
+    border-radius: 5px;
+
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.delivery-btn:hover {
+    background: #FF8C42;
+    color: white;
+    transform: translateY(-3px);
+} */
+
+
+.delivery {
+    background: #050914;
+    padding: 80px 10%;
+}
+
+.delivery-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 40px;
+
+    background: #101827;
+    border: 1px solid #B88746;
+    border-radius: 20px;
+
+    padding: 55px 45px;
+}
+
+/* DELIVERY EMOJI */
+
+.delivery-icon {
+    font-size: 130px;
+    background: #1a2638;
+
+    width: 230px;
+    height: 230px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(232, 165, 75, 0.15);
+}
+
+/* CONTENT */
+
+.delivery-content {
+    max-width: 600px;
+}
+
+.delivery-tag {
+    color: #E8A54B;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.delivery-content h2 {
+    color: #E8A54B;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 42px;
+    margin: 18px 0;
+}
+
+.delivery-content h3 {
+    color: #E8DFD0;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.delivery-content p {
+    color: #c5c5c5;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* DELIVERY FEATURES */
+
+.delivery-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.delivery-features div {
+    color: #E8DFD0;
+    background: #1a2638;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* ORDER BUTTON */
+
+.delivery-btn {
+    display: inline-block;
+    background: #E8A54B;
+    color: #050914;
+
+    padding: 14px 30px;
+    border-radius: 6px;
+
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.delivery-btn:hover {
+    background: #FF8C42;
+    color: white;
+    transform: translateY(-3px);
+}
+
+
 
 
 /* ================= GALLERY SECTION ================= */
@@ -1508,12 +1678,46 @@ img {
 
     }
 
+    
+
     .food-content {
 
         padding: 18px;
 
     }
+/* 
+    .delivery {
+        padding: 65px 7%;
+    }
 
+    .delivery-content h2 {
+        font-size: 36px;
+    } */
+
+
+    .delivery {
+        padding: 60px 6%;
+    }
+
+    .delivery-container {
+        gap: 25px;
+        padding: 35px 25px;
+    }
+
+    .delivery-icon {
+        width: 150px;
+        height: 150px;
+        font-size: 85px;
+        flex-shrink: 0;
+    }
+
+    .delivery-content h2 {
+        font-size: 34px;
+    }
+
+    .delivery-content h3 {
+        font-size: 19px;
+    }
 
     .gallery-container {
 
@@ -1817,6 +2021,63 @@ img {
         font-size: 21px;
 
     }
+
+    /* .delivery {
+        padding: 50px 5%;
+    }
+
+    .delivery-content {
+        padding: 35px 20px;
+    }
+
+    .delivery-content h2 {
+        font-size: 30px;
+    }
+
+    .delivery-content h3 {
+        font-size: 20px;
+    }
+
+    .delivery-content p {
+        font-size: 14px;
+    } */
+
+
+
+    .delivery {
+        padding: 45px 5%;
+    }
+
+    .delivery-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 35px 20px;
+        gap: 25px;
+    }
+
+    .delivery-icon {
+        width: 140px;
+        height: 140px;
+        font-size: 80px;
+    }
+
+    .delivery-content h2 {
+        font-size: 32px;
+    }
+
+    .delivery-content h3 {
+        font-size: 18px;
+    }
+
+    .delivery-content p {
+        font-size: 13px;
+    }
+
+    .delivery-features {
+        justify-content: center;
+    }
+
+
 
 
     /* MOBILE GALLERY */
