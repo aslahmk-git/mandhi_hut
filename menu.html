@@ -29,64 +29,6 @@
             font-family: 'Poppins', sans-serif;
         }
 
-        /* ================= NAVBAR ================= */
-
-        header {
-            width: 100%;
-            min-height: 75px;
-            background-color: #050914;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 7%;
-            border-bottom: 1px solid rgba(232, 165, 75, 0.2);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo {
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: 30px;
-            font-weight: 700;
-            color: white;
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: #E8A54B;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-
-        nav a {
-            color: #E8DFD0;
-            text-decoration: none;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #E8A54B;
-        }
-
-        .reserve-btn {
-            background-color: #B88746;
-            color: #050914;
-            padding: 12px 22px;
-            border-radius: 5px;
-            font-weight: 600;
-        }
-
-        .reserve-btn:hover {
-            background-color: #FF8C42;
-            color: white;
-        }
-
         .menu-toggle {
             display: none;
             background: none;
@@ -135,6 +77,82 @@
             letter-spacing: 4px;
             margin-bottom: 15px;
         }
+
+
+        /* ================= FOOD SEARCH ================= */
+
+.food-search {
+    padding: 50px 7%;
+    text-align: center;
+    background: #080E1B;
+}
+
+.search-heading span {
+    color: #B88746;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.search-heading h2 {
+    font-family: 'Josefin Sans', sans-serif;
+    color: #E8A54B;
+    font-size: 32px;
+    margin-top: 12px;
+}
+
+.search-heading p {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    max-width: 700px;
+    margin: 30px auto 0;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 15px;
+    background: #101827;
+    color: #E8DFD0;
+    border: 1px solid #B88746;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-box input:focus {
+    border-color: #E8A54B;
+    box-shadow: 0 0 10px rgba(232,165,75,0.2);
+}
+
+.search-box button {
+    padding: 15px 20px;
+    background: #B88746;
+    color: #050914;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background: #FF8C42;
+    color: white;
+}
+
+#searchMessage {
+    color: #E8A54B;
+    font-size: 14px;
+    margin-top: 20px;
+}
 
 
         /* ================= MENU SECTION ================= */
@@ -546,6 +564,30 @@
                 font-size: 11px;
             }
 
+
+            .food-search {
+                padding: 40px 5%;
+            }
+
+            .search-heading h2 {
+                font-size: 27px;
+            }
+
+            .search-box {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .search-box input {
+                flex-basis: 100%;
+                width: 100%;
+            }
+
+            .search-box button {
+                flex: 1;
+                padding: 12px 10px;
+            }
+
             .full-menu {
                 padding: 55px 5%;
             }
@@ -675,6 +717,35 @@
         </div>
 
     </section>
+
+
+    <!-- FOOD SEARCH SECTION -->
+
+<section class="food-search">
+
+    <div class="search-heading">
+        <span>FIND YOUR FAVOURITE</span>
+        <h2>Search Our Menu</h2>
+        <p>Discover your favourite dishes at Mandhi Hut.</p>
+    </div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="foodSearch"
+            placeholder="Search food... e.g. Chicken Mandhi"
+        >
+
+        <button id="searchBtn">🔍 Search</button>
+
+        <button id="clearBtn">Clear</button>
+
+    </div>
+
+    <p id="searchMessage"></p>
+
+</section>
 
 
     <!-- ================= FULL MENU ================= -->
@@ -1063,6 +1134,131 @@
             });
 
         }
+
+
+        // ================= FOOD SEARCH =================
+
+const foodSearch = document.getElementById("foodSearch");
+const searchBtn = document.getElementById("searchBtn");
+const clearBtn = document.getElementById("clearBtn");
+const searchMessage = document.getElementById("searchMessage");
+
+
+// SEARCH FUNCTION
+
+function searchFood() {
+
+    const searchValue = foodSearch.value.trim().toLowerCase();
+
+    const categories = document.querySelectorAll(".menu-category");
+
+    let foundCount = 0;
+
+    if (searchValue === "") {
+
+        searchMessage.textContent = "Please enter a food name to search.";
+        return;
+
+    }
+
+    categories.forEach(category => {
+
+        const foodCards = category.querySelectorAll(".food-card");
+
+        let categoryFound = false;
+
+        foodCards.forEach(card => {
+
+            const foodName = card.querySelector("h3").textContent.toLowerCase();
+
+            if (foodName.includes(searchValue)) {
+
+                card.style.display = "";
+
+                categoryFound = true;
+                foundCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        // Hide categories without matching food
+
+        category.style.display = categoryFound ? "" : "none";
+
+    });
+
+
+    // SEARCH RESULT MESSAGE
+
+    if (foundCount > 0) {
+
+        searchMessage.textContent =
+            foundCount + " food item(s) found!";
+
+    } else {
+
+        searchMessage.textContent =
+            "Sorry! No food items found. Try another name.";
+
+    }
+
+    // Scroll to results
+
+    document.querySelector(".full-menu").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// SEARCH BUTTON CLICK
+
+searchBtn.addEventListener("click", searchFood);
+
+
+// PRESS ENTER TO SEARCH
+
+foodSearch.addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+
+        searchFood();
+
+    }
+
+});
+
+
+// CLEAR BUTTON
+
+clearBtn.addEventListener("click", function() {
+
+    foodSearch.value = "";
+
+    const categories = document.querySelectorAll(".menu-category");
+
+    categories.forEach(category => {
+
+        category.style.display = "";
+
+        const foodCards = category.querySelectorAll(".food-card");
+
+        foodCards.forEach(card => {
+
+            card.style.display = "";
+
+        });
+
+    });
+
+    searchMessage.textContent = "";
+
+});
 
     </script>
 
