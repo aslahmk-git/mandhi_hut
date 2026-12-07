@@ -242,38 +242,125 @@
             margin-bottom: 15px;
         }
 
-        .food-price {
+        .food-prices {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(184, 135, 70, 0.3);
+        }
+
+        .price-item {
+            min-width: 0;
+            text-align: center;
+            background: #080E1B;
+            padding: 9px 3px;
+            border: 1px solid rgba(184, 135, 70, 0.18);
+            border-radius: 6px;
+        }
+
+        .price-item span {
+            display: block;
+            color: #B88746;
+            font-size: 10px;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .price-item strong {
+            display: block;
             color: #E8A54B;
-            font-size: 19px;
+            font-size: 13px;
             font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .price-item:hover {
+            background: #1a2638;
+            border-color: #B88746;
+        }
+
+
+        /* SINGLE PRICE TAGS
+           Used only for Other Rices, Breads and Combo Set.
+           Keeps the same dark-and-gold style as the Mandhi price boxes. */
+
+        .food-price {
+            display: inline-block;
+            min-width: 90px;
+            text-align: center;
+            background: #080E1B;
+            color: #E8A54B;
+            padding: 9px 18px;
+            margin-top: 8px;
+            border: 1px solid rgba(184, 135, 70, 0.35);
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .food-price:hover {
+            background: #1a2638;
+            border-color: #B88746;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(232, 165, 75, 0.12);
         }
 
 
         /* BACK TO HOME BUTTON */
 
-.back-home {
-    text-align: center;
+/* BOTTOM BUTTONS */
+
+.bottom-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
     padding: 20px 0 60px;
 }
 
-.back-home a {
+/* BACK TO HOME */
+
+.back-home-btn {
     display: inline-block;
-    padding: 13px 30px;
-    background-color: #B88746;
+    padding: 13px 28px;
+    background: #B88746;
     color: #050914;
     text-decoration: none;
-    font-family: 'Poppins', sans-serif;
     font-size: 14px;
     font-weight: 600;
-    border-radius: 5px;
+    border-radius: 6px;
     transition: 0.3s;
 }
 
-.back-home a:hover {
-    background-color: #FF8C42;
+.back-home-btn:hover {
+    background: #FF8C42;
     color: white;
     transform: translateY(-4px);
-    box-shadow: 0 5px 15px rgba(232, 165, 75, 0.3);
+}
+
+/* CALL MANDHI HUT */
+
+.call-mandhi-btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: transparent;
+    color: #E8A54B;
+    border: 1px solid #B88746;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.call-mandhi-btn:hover {
+    background: #B88746;
+    color: #050914;
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(232, 165, 75, 0.2);
 }
 
 
@@ -497,8 +584,28 @@
                 font-size: 10px;
             }
 
+            .food-prices {
+                gap: 3px;
+                margin-top: 12px;
+                padding-top: 10px;
+            }
+
+            .price-item {
+                padding: 7px 2px;
+            }
+
+            .price-item span {
+                font-size: 8px;
+            }
+
+            .price-item strong {
+                font-size: 11px;
+            }
+            
             .food-price {
-                font-size: 16px;
+                min-width: 75px;
+                padding: 7px 14px;
+                font-size: 13px;
             }
 
             .menu-category {
@@ -512,6 +619,17 @@
 
             footer {
                 padding: 45px 6% 20px;
+            }
+
+            .bottom-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .back-home-btn,
+            .call-mandhi-btn {
+                width: 85%;
+                text-align: center;
             }
         }
 
@@ -540,47 +658,11 @@
 
 <body>
 
-
-    <!-- ================= NAVBAR ================= -->
-
-    <!-- <header>
-
-        <a href="index.html" class="logo">
-            Mandhi <span>Hutt</span>
-        </a>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
-            ☰
-        </button>
-
-        <nav id="navbar">
-
-            <a href="index.html">Home</a>
-
-            <a href="#menu">Menu</a>
-
-            <a href="index.html#about">About</a>
-
-            <a href="index.html#gallery">Gallery</a>
-
-            <a href="index.html#contact">Contact</a>
-
-            <a href="index.html#reservation" class="reserve-btn">
-                Reserve a Table
-            </a>
-
-        </nav>
-
-    </header> -->
-
-
     <!-- ================= HERO ================= -->
 
     <section class="menu-hero">
 
         <div class="hero-content">
-
-            <!-- <span>WELCOME TO MANDHI HUT</span> -->
 
             <h1>OUR FULL MENU</h1>
 
@@ -612,7 +694,6 @@
         </div>
 
 
-        <!-- JavaScript displays all food categories here -->
 
         <div id="menuContent"></div>
 
@@ -620,10 +701,14 @@
 
         <!-- BACK TO HOME BUTTON -->
 
-<div class="back-home">
+<div class="bottom-buttons">
 
-    <a href="index.html">
+    <a href="index.html" class="back-home-btn">
         ← Back to Home
+    </a>
+
+    <a href="tel:+919605100017" class="call-mandhi-btn">
+        📞 Call Mandhi Hut
     </a>
 
 </div>
@@ -741,24 +826,24 @@
             {
                 category: "MANDHI ITEMS",
                 items: [
-                    ["Chicken Mandhi", "https://img.magnific.com/free-photo/whole-chicken-grill-served-with-rice-garnish-white-plate_114579-873.jpg?semt=ais_hybrid&w=740&q=80", 170],
-                    ["Alfaham Mandhi", "https://b.zmtcdn.com/data/dish_photos/904/0574170d0578de666eeb9a92ff0ff904.jpg", 200],
-                    ["Chicken Pollichathu Mandhi", "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/FOOD_CATALOG/IMAGES/CMS/2025/3/29/2729dda4-e042-4276-8d13-169c617e7cff_08e8a602-1143-48d4-93a3-050d4129bcfc.png", 210],
-                    ["Peri Peri Mandhi", "https://mandimanzil.com/wp-content/uploads/2025/04/5444.jpg.webp", 210],
-                    ["Honey Mandhi", "Photos/Honey.PNG", 220],
-                    ["Alfaham Kondattam Mandhi", "Photos/kondattam.PNG", 220]
+                    ["Chicken Mandhi", "https://img.magnific.com/free-photo/whole-chicken-grill-served-with-rice-garnish-white-plate_114579-873.jpg?semt=ais_hybrid&w=740&q=80", 170, 340, 510, 650],
+                    ["Alfaham Mandhi", "https://b.zmtcdn.com/data/dish_photos/904/0574170d0578de666eeb9a92ff0ff904.jpg", "200", "400", "600", 780],
+                    ["Chicken Pollichathu Mandhi", "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/FOOD_CATALOG/IMAGES/CMS/2025/3/29/2729dda4-e042-4276-8d13-169c617e7cff_08e8a602-1143-48d4-93a3-050d4129bcfc.png", "210", "420", "630", 820],
+                    ["Peri Peri Mandhi", "https://mandimanzil.com/wp-content/uploads/2025/04/5444.jpg.webp", "210", "420", "630", 820],
+                    ["Honey Mandhi", "Photos/Honey.PNG", "220", "440", "660", 830],
+                    ["Alfaham Kondattam Mandhi", "Photos/kondattam.PNG", "220", "440", "660", 830]
                 ]
             },
 
             {
                 category: "CHICKEN",
                 items: [
-                    ["Alfaham", "https://upload.wikimedia.org/wikipedia/commons/9/9d/Al-faham%2C_Ceylon_Bake_house%2C_Marine_drive_Kochi%2C_Kerala.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original", 130],
-                    ["Chicken Pollichathu", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSYiwd8vf8J7xyv_r3uJQytlDoivut2YaoLzDsXWX_Uw&s=10", 140],
-                    ["Peri Peri Alfaham", "https://i.pinimg.com/736x/76/79/ee/7679eecba8a19762bcc7c6c508e28e4c.jpg", 140],
-                    ["Honey Alfaham", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZBzOFImtCPwScbmp19SZekoKD5CpDTugg0bSMA-FQSA&s=10", 150],
-                    ["Alfaham Kondattam", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFTQgZV0tv7f1zBUUao8-o6lNjnSONJSerY10wwmxdOQ&s=10", 150],
-                    ["Chicken 65", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCLCMBqpPbGixWKafeh4aLsKpnUUGImPgc4YpeLwtTog&s=10", 110]
+                    ["Alfaham", "https://upload.wikimedia.org/wikipedia/commons/9/9d/Al-faham%2C_Ceylon_Bake_house%2C_Marine_drive_Kochi%2C_Kerala.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original", "130", "260", "390", 500],
+                    ["Chicken Pollichathu", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSYiwd8vf8J7xyv_r3uJQytlDoivut2YaoLzDsXWX_Uw&s=10", "140", "280", "420", 540],
+                    ["Peri Peri Alfaham", "https://i.pinimg.com/736x/76/79/ee/7679eecba8a19762bcc7c6c508e28e4c.jpg", "140", "280", "420", 540],
+                    ["Honey Alfaham", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZBzOFImtCPwScbmp19SZekoKD5CpDTugg0bSMA-FQSA&s=10", "150", "300", "450", 550],
+                    ["Alfaham Kondattam", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFTQgZV0tv7f1zBUUao8-o6lNjnSONJSerY10wwmxdOQ&s=10", "150", "300", "450", 550],
+                    ["Chicken 65", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCLCMBqpPbGixWKafeh4aLsKpnUUGImPgc4YpeLwtTog&s=10", "110", "220", "330", 440]
                 ]
             },
 
@@ -786,41 +871,41 @@
             {
                 category: "BEEF ITEMS",
                 items: [
-                    ["Beef Kondattam", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9azKmfHscV1AviwIaAqEw5PwvOpltJPGhVH0Z6NcSIMh6qeSVSPpHs1Y&s=10", 190],
-                    ["Beef Chilly", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMDVfPFkEekrwrH6AbZXjegv0iwPp-lQeQ4w3Ug_Dwmw&s=10", 140],
-                    ["Beef Pollichathu", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjeAhPCBwUE0dIr-u67IpSHpszOELFFpQR1lggo4BOQSDbmOQaclqWiwM&s=10", 140]
+                    ["Beef Kondattam", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9azKmfHscV1AviwIaAqEw5PwvOpltJPGhVH0Z6NcSIMh6qeSVSPpHs1Y&s=10", "190", "380", "570", 650],
+                    ["Beef Chilly", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMDVfPFkEekrwrH6AbZXjegv0iwPp-lQeQ4w3Ug_Dwmw&s=10", "140", "280", "420", 540],
+                    ["Beef Pollichathu", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjeAhPCBwUE0dIr-u67IpSHpszOELFFpQR1lggo4BOQSDbmOQaclqWiwM&s=10", "140", "280", "420", 540]
                 ]
             },
 
             {
                 category: "GRAVY ITEMS",
                 items: [
-                    ["Butter Chicken", "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/07/chicken-butter-masala-recipe.jpg", 180],
-                    ["Hyderabadi Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvhLVMnNq3dXpmdLCF3aR7Rjxx2JvYAWbE8H_U1lWJbLfumbVAQhppmp4C&s=10", 180],
-                    ["Kadai Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSebLaGHNr7eDQFUTq6JSDQMd0xXO7gg-l7rRD1eoO5m8KIfgNziISwyw&s=10", 180],
-                    ["Pepper Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPbYuE7sKy555_5Fd1OUIG3yz9Oex4iZyE64Y-rz09RA&s=10", 180],
-                    ["Malabari Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnliLlj_if2UTt6ODCZw4ARZXzne5K7_pd7Fyc8EYzDg&s=10", 180],
-                    ["Chilly Gravy", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBSMu117oasyjLF9l81wt5OVULxON0XDvs1b5Vi3p3Gw&s=10", 170],
-                    ["Garlic Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNC_2NEYs3NA8t44sDjJC2wAmVXa0uLTfeo_1GaEB8SvrBZ05A9qb_IU4x&s=10", 170],
-                    ["Ginger Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7DwyO6rGfCES8Hcde4UoJZPt669uz5VEc5AihRgPTO0pdGBLof__gROw&s=10", 170],
-                    ["Chicken Kondattam", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCzQB8XAu1Bd5tv_hSPIRhdxfkig5_hCWR_UC_4IVxRhC9w-eAVv7RpU1D&s=10", 170]
+                    ["Butter Chicken", "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/07/chicken-butter-masala-recipe.jpg", "180", "340", "520", 580],
+                    ["Hyderabadi Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvhLVMnNq3dXpmdLCF3aR7Rjxx2JvYAWbE8H_U1lWJbLfumbVAQhppmp4C&s=10", "180", "340", "520", 580],
+                    ["Kadai Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSebLaGHNr7eDQFUTq6JSDQMd0xXO7gg-l7rRD1eoO5m8KIfgNziISwyw&s=10", "180", "340", "520", 580],
+                    ["Pepper Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPbYuE7sKy555_5Fd1OUIG3yz9Oex4iZyE64Y-rz09RA&s=10", "180", "340", "520", 580],
+                    ["Malabari Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnliLlj_if2UTt6ODCZw4ARZXzne5K7_pd7Fyc8EYzDg&s=10", "180", "340", "520", 580],
+                    ["Chilly Gravy", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBSMu117oasyjLF9l81wt5OVULxON0XDvs1b5Vi3p3Gw&s=10", "170", "320", "490", 540],
+                    ["Garlic Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNC_2NEYs3NA8t44sDjJC2wAmVXa0uLTfeo_1GaEB8SvrBZ05A9qb_IU4x&s=10", "170", "320", "490", 540],
+                    ["Ginger Chicken", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7DwyO6rGfCES8Hcde4UoJZPt669uz5VEc5AihRgPTO0pdGBLof__gROw&s=10", "170", "320", "490", 540],
+                    ["Chicken Kondattam", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCzQB8XAu1Bd5tv_hSPIRhdxfkig5_hCWR_UC_4IVxRhC9w-eAVv7RpU1D&s=10", "170", "320", "490", 540]
                 ]
             },
 
             {
                 category: "NON-VEG GRAVY'S",
                 items: [
-                    ["Gobi Manchurian", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6HkJEVOIS2UX8p3ZarJhnsvSxdu4uM6wmzF7efd1u2w&s=10", 100],
-                    ["Vegetable Kuruma", "https://myfoodstory.com/wp-content/uploads/2019/06/tastiest-vegetable-korma-curry-3.jpg", 100],
-                    ["Vegetable Masala", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR6sucMeoaTvonYWn3gWDL4ivR0Ign-47DvGEG_TRLSQ&s=10", 100]
+                    ["Gobi Manchurian", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6HkJEVOIS2UX8p3ZarJhnsvSxdu4uM6wmzF7efd1u2w&s=10", "100", "200", "300", 400],
+                    ["Vegetable Kuruma", "https://myfoodstory.com/wp-content/uploads/2019/06/tastiest-vegetable-korma-curry-3.jpg", "100", "200", "300", 400],
+                    ["Vegetable Masala", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR6sucMeoaTvonYWn3gWDL4ivR0Ign-47DvGEG_TRLSQ&s=10", "100", "200", "300", 400]
                 ]
             },
 
             {
                 category: "DRY FRY'S",
                 items: [
-                    ["Chicken 65", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCLCMBqpPbGixWKafeh4aLsKpnUUGImPgc4YpeLwtTog&s=10", 110],
-                    ["Beef Chilly", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMDVfPFkEekrwrH6AbZXjegv0iwPp-lQeQ4w3Ug_Dwmw&s=10", 140]
+                    ["Chicken 65", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCLCMBqpPbGixWKafeh4aLsKpnUUGImPgc4YpeLwtTog&s=10", "110", "220", "330", 440],
+                    ["Beef Chilly", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMDVfPFkEekrwrH6AbZXjegv0iwPp-lQeQ4w3Ug_Dwmw&s=10", "140", "280", "420", 540]
                 ]
             },
 
@@ -857,10 +942,54 @@
             `;
 
 
+            // Categories that have only one fixed price
+            const singlePriceCategories = ["OTHER RICES", "BREADS", "COMBO SET"];
+
             category.items.forEach(item => {
 
-                categoryHTML += `
+                let priceHTML = "";
 
+                if (singlePriceCategories.includes(category.category)) {
+
+                    priceHTML = `
+                        <div class="food-price">₹${item[2]}</div>
+                    `;
+
+                } else {
+
+                    const quarterPrice = item[2] || "—";
+                    const halfPrice = item[3] || "—";
+                    const threeQuarterPrice = item[4] || "—";
+                    const fullPrice = item[5] || "—";
+
+                    priceHTML = `
+                        <div class="food-prices">
+
+                            <div class="price-item">
+                                <span>Quarter</span>
+                                <strong>${quarterPrice === "—" ? "—" : "₹" + quarterPrice}</strong>
+                            </div>
+
+                            <div class="price-item">
+                                <span>Half</span>
+                                <strong>${halfPrice === "—" ? "—" : "₹" + halfPrice}</strong>
+                            </div>
+
+                            <div class="price-item">
+                                <span>3/4</span>
+                                <strong>${threeQuarterPrice === "—" ? "—" : "₹" + threeQuarterPrice}</strong>
+                            </div>
+
+                            <div class="price-item">
+                                <span>Full</span>
+                                <strong>${fullPrice === "—" ? "—" : "₹" + fullPrice}</strong>
+                            </div>
+
+                        </div>
+                    `;
+                }
+
+                categoryHTML += `
                     <div class="food-card">
 
                         <img
@@ -871,19 +1000,14 @@
                         >
 
                         <div class="food-details">
-
                             <h3>${item[0]}</h3>
-
-                            <div class="food-price">₹${item[2]}</div>
-
+                            ${priceHTML}
                         </div>
 
                     </div>
-
                 `;
 
             });
-
 
             categoryHTML += `
 
@@ -906,36 +1030,42 @@
 
         const navbar = document.getElementById("navbar");
 
-        menuToggle.addEventListener("click", function () {
+        // Run the mobile menu only when the navbar exists in the HTML.
+        if (menuToggle && navbar) {
 
-            navbar.classList.toggle("active");
+            menuToggle.addEventListener("click", function () {
 
-            const isOpen = navbar.classList.contains("active");
+                navbar.classList.toggle("active");
 
-            menuToggle.setAttribute("aria-expanded", isOpen);
+                const isOpen = navbar.classList.contains("active");
 
-            menuToggle.innerHTML = isOpen ? "&times;" : "☰";
+                menuToggle.setAttribute("aria-expanded", isOpen);
 
-        });
-
-
-        // CLOSE NAVBAR AFTER CLICKING A LINK
-
-        document.querySelectorAll("#navbar a").forEach(link => {
-
-            link.addEventListener("click", function () {
-
-                navbar.classList.remove("active");
-
-                menuToggle.innerHTML = "☰";
-
-                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.innerHTML = isOpen ? "&times;" : "☰";
 
             });
 
-        });
+
+            // CLOSE NAVBAR AFTER CLICKING A LINK
+
+            document.querySelectorAll("#navbar a").forEach(link => {
+
+                link.addEventListener("click", function () {
+
+                    navbar.classList.remove("active");
+
+                    menuToggle.innerHTML = "☰";
+
+                    menuToggle.setAttribute("aria-expanded", "false");
+
+                });
+
+            });
+
+        }
 
     </script>
+
 
 
 </body>
