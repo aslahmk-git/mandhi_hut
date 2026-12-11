@@ -145,3 +145,40 @@ reservationForm.addEventListener("submit", function (event) {
     dateInput.min = currentDate;
 
 });
+
+
+// LIVE RESTAURANT STATUS
+
+function updateRestaurantStatus() {
+
+    const statusBox = document.getElementById("restaurantStatus");
+    const statusText = statusBox.querySelector(".status-text");
+
+    const now = new Date();
+
+    const currentMinutes =
+        now.getHours() * 60 + now.getMinutes();
+
+    const openingTime = 12 * 60;  // 12:00 PM
+    const closingTime = 23 * 60;  // 11:00 PM
+
+    if (currentMinutes >= openingTime &&
+        currentMinutes < closingTime) {
+
+        statusBox.classList.add("open");
+        statusBox.classList.remove("closed");
+
+        statusText.textContent = " OPEN NOW · Closes at 11:00 PM";
+
+    } else {
+
+        statusBox.classList.add("closed");
+        statusBox.classList.remove("open");
+
+        statusText.textContent = " CLOSED NOW · Opens at 12:00 PM";
+    }
+}
+
+updateRestaurantStatus();
+
+setInterval(updateRestaurantStatus, 60000);

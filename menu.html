@@ -663,6 +663,233 @@
     color: white;
 }
 
+/* ==============================
+   FOOD PROMOTIONAL BANNER
+============================== */
+
+.promo-banner-section {
+    padding: 35px 5%;
+    background: #050914;
+}
+
+.promo-slider {
+    position: relative;
+    max-width: 1250px;
+    height: 370px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #101827;
+    border: 1px solid rgba(184, 135, 70, 0.35);
+}
+
+.promo-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 75px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(40px);
+    transition: 0.5s ease;
+}
+
+.promo-slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.promo-content {
+    flex: 1;
+    z-index: 2;
+}
+
+.promo-tag {
+    display: inline-block;
+    color: #E8A54B;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.promo-content h2 {
+    color: #FFF8EE;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.promo-content h2 span {
+    color: #E8A54B;
+}
+
+.promo-content p {
+    color: #c5c5c5;
+    font-size: 8px;
+    margin-bottom: 25px;
+}
+
+.promo-btn {
+    display: inline-block;
+    padding: 13px 24px;
+    background: #B88746;
+    color: #050914;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.promo-btn:hover {
+    background: #FF8C42;
+    color: white;
+}
+
+.promo-image {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.promo-image img {
+    width: 100%;
+    max-width: 430px;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+
+/* NAVIGATION ARROWS */
+
+.promo-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 1px solid #B88746;
+    border-radius: 50%;
+    background: rgba(5, 9, 20, 0.85);
+    color: #E8A54B;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 5;
+    transition: 0.3s;
+}
+
+.promo-arrow:hover {
+    background: #B88746;
+    color: #050914;
+}
+
+.promo-prev {
+    left: 15px;
+}
+
+.promo-next {
+    right: 15px;
+}
+
+
+/* SLIDE DOTS */
+
+.promo-dots {
+    position: absolute;
+    bottom: 17px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 9px;
+    z-index: 6;
+}
+
+.promo-dot {
+    width: 9px;
+    height: 9px;
+    border: none;
+    border-radius: 50%;
+    background: #777;
+    cursor: pointer;
+    padding: 0;
+}
+
+.promo-dot.active {
+    width: 25px;
+    border-radius: 10px;
+    background: #E8A54B;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .promo-banner-section {
+        padding: 20px 4%;
+    }
+
+    .promo-slider {
+        height: 450px;
+    }
+
+    .promo-slide {
+        flex-direction: column-reverse;
+        justify-content: center;
+        padding: 35px 35px 55px;
+        text-align: center;
+    }
+
+    .promo-image {
+        flex: none;
+        height: 210px;
+        width: 100%;
+    }
+
+    .promo-image img {
+        width: 100%;
+        height: 190px;
+        max-width: 300px;
+    }
+
+    .promo-content {
+        flex: none;
+    }
+
+    .promo-content h2 {
+        font-size: 27px;
+    }
+
+    .promo-content p {
+        font-size: 12px;
+        margin-bottom: 17px;
+    }
+
+    .promo-tag {
+        font-size: 11px;
+        margin-bottom: 10px;
+    }
+
+    .promo-btn {
+        padding: 11px 19px;
+        font-size: 13px;
+    }
+
+    .promo-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+}
+
         /* ================= TABLET ================= */
 
         @media (min-width: 427px) and (max-width: 768px) {
@@ -707,6 +934,26 @@
                 width: 88%;
                 font-size: 12px;
                 bottom: 15px;
+            }
+
+            .promo-slider {
+                height: 330px;
+            }
+
+            .promo-slide {
+                padding: 30px 55px;
+            }
+
+            .promo-content h2 {
+                font-size: 30px;
+            }
+
+            .promo-content p {
+                font-size: 13px;
+            }
+
+            .promo-image img {
+                height: 230px;
             }
         }
 
@@ -1116,6 +1363,128 @@
 
         }
 
+
+
+        /* ================= FOOD CUSTOMIZATION POPUP ================= */
+
+        .customize-modal {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            inset: 0;
+            background: rgba(0, 0, 0, .85);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .customize-modal.active { display: flex; }
+
+        .customize-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid #B88746;
+            background: #101827;
+            color: #E8DFD0;
+            animation: customizePopup .3s ease;
+        }
+
+        @keyframes customizePopup {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .customize-close {
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            border: 0;
+            background: transparent;
+            color: #E8A54B;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .customize-modal-content h2 {
+            margin: 0 25px 8px 0;
+            color: #E8A54B;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 27px;
+        }
+
+        .customize-subtitle { color: #bdb3a5; font-size: 13px; margin-bottom: 18px; }
+
+        .customize-base-price {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            background: #1b293b;
+            color: #E8A54B;
+            font-weight: 600;
+        }
+
+        .customize-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+
+        .customize-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #1b293b;
+        }
+
+        .customize-option label { flex: 1; font-size: 14px; cursor: pointer; }
+        .customize-option input { width: 17px; height: 17px; accent-color: #E8A54B; cursor: pointer; }
+        .customize-option span { color: #E8A54B; font-weight: 600; white-space: nowrap; }
+
+        .customize-spice, .customize-notes { margin-bottom: 18px; }
+        .customize-spice label, .customize-notes label {
+            display: block; margin-bottom: 9px; color: #E8A54B; font-weight: 600;
+        }
+
+        .customize-spice select, .customize-notes textarea {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #3b4656;
+            border-radius: 8px;
+            outline: none;
+            background: #1b293b;
+            color: #fff;
+            font: 13px 'Poppins', sans-serif;
+        }
+
+        .customize-notes textarea { min-height: 80px; resize: vertical; }
+        .customize-total { padding: 15px; border-top: 1px solid #3b4656; text-align: center; color: #E8A54B; font-size: 23px; font-weight: 700; }
+
+        .confirm-customize-btn {
+            width: 100%; padding: 14px; border: 0; border-radius: 8px;
+            background: #E8A54B; color: #050914; font-size: 14px; font-weight: 700; cursor: pointer;
+            transition: .3s;
+        }
+        .confirm-customize-btn:hover { background: #FF8C42; transform: translateY(-2px); }
+
+        .customize-btn {
+            padding: 10px 12px; border: 0; border-radius: 5px;
+            background: #E8A54B; color: #050914; font-size: 12px; font-weight: 700; cursor: pointer;
+        }
+        .customize-btn:hover { background: #FF8C42; color: #fff; }
+
+        .cart-custom-details { display: block; margin-top: 5px; color: #bdb3a5; font-size: 11px; line-height: 1.6; }
+
+        @media (max-width: 480px) {
+            .customize-modal-content { padding: 24px 18px; }
+            .customize-modal-content h2 { font-size: 23px; }
+        }
+
     </style>
 
 </head>
@@ -1141,6 +1510,119 @@
         </div>
 
     </section>
+
+    <!-- FOOD PROMOTIONAL BANNER -->
+
+<section class="promo-banner-section">
+
+    <div class="promo-slider" id="promoSlider">
+
+        <!-- BANNER 1 -->
+        <div class="promo-slide active">
+
+            <div class="promo-content">
+                <span class="promo-tag">🔥 MANDHI HUT SPECIAL</span>
+
+                <h2>Diet Tomorrow,<br><span>Honey Today!</span> 😂</h2>
+
+                <p>ഡയറ്റ് കുറച്ച് നേരം മാറ്റി വെച്ചോ... ഈ തേൻ കണ്ടാൽ പിന്നെ കൺട്രോൾ കിട്ടില്ല!</p>
+
+                <a href="#menu" class="promo-btn">Explore Menu →</a>
+            </div>
+
+            <div class="promo-image">
+                <img src="./Photos/honey_comedy.jpg" alt="Delicious Chicken Mandhi">
+            </div>
+
+        </div>
+
+
+        <!-- BANNER 2 -->
+        <div class="promo-slide">
+
+            <div class="promo-content">
+                <span class="promo-tag">🍗 POROTTA LOVERS</span>
+
+                <h2>Warning!<br><span>Highly Addictive Porotta!</span> 🔥</h2>
+
+                <p>ഒരു കടിയിൽ നിർത്താമെന്ന് കരുതണ്ട... പിന്നെ പറഞ്ഞില്ലെന്ന് വേണ്ട!</p>
+
+                <a href="#menu" class="promo-btn">Explore Menu →</a>
+            </div>
+
+            <div class="promo-image">
+                <img src="./Photos/porotta_gravy.jpg" alt="Grilled Alfaham Chicken">
+            </div>
+
+        </div>
+
+
+        <!-- BANNER 3 -->
+        <div class="promo-slide">
+
+            <div class="promo-content">
+                <span class="promo-tag">😋 With Beef</span>
+
+                <h2>Mood Off?<br><span>Nool Porotta On!</span> ❤️</h2>
+
+                <p>നൂൽ പൊറോട്ട റെഡി! വയറും നിറയും, മനസ്സും നിറയും... 
+                    പിന്നെ സന്തോഷത്തിന് വേറെ എന്ത് വേണം?</p>
+
+                <a href="#menu" class="promo-btn">Explore Menu →</a>
+            </div>
+
+            <div class="promo-image">
+                <img src="./Photos/noolporota withbeef.jpg" alt="Arabian Mandhi Food">
+            </div>
+
+        </div>
+
+
+        <!-- BANNER 4 -->
+        <div class="promo-slide">
+
+            <div class="promo-content">
+                <span class="promo-tag">❤️ MADE WITH LOVE</span>
+
+                <h2>Stop Scrolling,<br><span>Start Eating!</span> 🤤</h2>
+
+                <p>കൊതിയാവുന്നുണ്ടോ മക്കളേ? ഒരു ഓർഡർ അങ്ങോട്ട് ഇട്ടാൽ മതി, സാധനം വീട്ടിലെത്തും!</p>
+
+                <a href="#menu" class="promo-btn">Explore Menu →</a>
+            </div>
+
+            <div class="promo-image">
+                <img src="./Photos/kondaattaam.jpg" alt="Mandhi Hutt Food Special">
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION ARROWS -->
+
+        <button class="promo-arrow promo-prev" id="promoPrev" aria-label="Previous banner">
+            &#10094;
+        </button>
+
+        <button class="promo-arrow promo-next" id="promoNext" aria-label="Next banner">
+            &#10095;
+        </button>
+
+
+        <!-- SLIDE DOTS -->
+
+        <div class="promo-dots" id="promoDots">
+
+            <button class="promo-dot active" aria-label="Banner 1"></button>
+            <button class="promo-dot" aria-label="Banner 2"></button>
+            <button class="promo-dot" aria-label="Banner 3"></button>
+            <button class="promo-dot" aria-label="Banner 4"></button>
+
+        </div>
+
+    </div>
+
+</section>
 
 
     <!-- ================= FOOD SEARCH ================= -->
@@ -1504,6 +1986,35 @@
 
 
 
+
+
+    <!-- ================= FOOD CUSTOMIZATION POPUP ================= -->
+    <div class="customize-modal" id="customizeModal" aria-hidden="true">
+        <div class="customize-modal-content" role="dialog" aria-modal="true" aria-labelledby="customizeFoodName">
+            <button type="button" class="customize-close" id="closeCustomizeModal" aria-label="Close">&times;</button>
+            <h2 id="customizeFoodName">Customize Your Food</h2>
+            <p class="customize-subtitle">Make your food special! 😋</p>
+            <div class="customize-base-price" id="customizeBasePrice">Base Price: ₹0</div>
+            <div class="customize-options" id="customizeOptions"></div>
+            <div class="customize-spice">
+                <label for="customizeSpice">🌶️ Choose Spice Level</label>
+                <select id="customizeSpice">
+                    <option value="Mild">Mild</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Spicy">Spicy</option>
+                </select>
+            </div>
+            <div class="customize-notes">
+                <label for="customizeNotes">📝 Special Instructions</label>
+                <textarea id="customizeNotes" placeholder="Example: Less spicy, no onion, extra sauce..."></textarea>
+            </div>
+            <div class="customize-total" id="customizeTotal">Total: ₹0</div>
+            <button type="button" class="confirm-customize-btn" id="confirmCustomize">Add Customized Item to Cart</button>
+        </div>
+    </div>
+    <!-- ================= END FOOD CUSTOMIZATION POPUP ================= -->
+
+
     <!-- ================= JAVASCRIPT ================= -->
 
     <script>
@@ -1621,6 +2132,65 @@
         const cart = [];
 
 
+        // ================= FOOD CUSTOMIZATION SETTINGS =================
+        // These are sample extra prices. Change them to Mandhi Hutt's actual prices.
+
+        function getCustomizationOptions(itemName) {
+            const name = itemName.toLowerCase();
+
+            if (name.includes("fried rice")) {
+                return [
+                    { name: "Extra Egg", price: 0 },
+                    { name: "Extra Chicken", price: 0 },
+                    { name: "Extra Vegetables", price: 0 }
+                ];
+            }
+
+            if (name.includes("mandhi")) {
+                return [
+                    { name: "Extra Rice", price: 0 },
+                    { name: "Extra Chicken", price: 100 },
+                    { name: "Extra Mayonnaise", price: 0 },
+                    { name: "Salad", price: 0 }
+                ];
+            }
+
+            if (name.includes("alfaham")) {
+                return [
+                    { name: "Extra Mayonnaise", price: 0 },
+                    // { name: "Extra Kuboos", price: 15 },
+                    { name: "Salad", price: 0 }
+                ];
+            }
+
+            return null;
+        }
+
+        let pendingCustomizedItem = null;
+
+        const customizeModal = document.getElementById("customizeModal");
+        const customizeOptions = document.getElementById("customizeOptions");
+        const customizeSpice = document.getElementById("customizeSpice");
+        const customizeNotes = document.getElementById("customizeNotes");
+
+        function updateCustomizationTotal() {
+            if (!pendingCustomizedItem) return;
+
+            const extraTotal = [...customizeOptions.querySelectorAll("input:checked")]
+                .reduce((sum, input) => sum + Number(input.dataset.price), 0);
+
+            document.getElementById("customizeTotal").textContent =
+                `Total: ₹${pendingCustomizedItem.basePrice + extraTotal}`;
+        }
+
+        function closeCustomizationPopup() {
+            customizeModal.classList.remove("active");
+            customizeModal.setAttribute("aria-hidden", "true");
+            pendingCustomizedItem = null;
+        }
+
+
+
         menuData.forEach((category, categoryIndex) => {
 
             let categoryHTML = `
@@ -1697,13 +2267,23 @@
 
                                 </select>
 
-                                <button
-                                    class="add-cart-btn"
-                                    data-category="${categoryIndex}"
-                                    data-item="${itemIndex}"
-                                >
-                                    + Add
-                                </button>
+                                ${getCustomizationOptions(item[0]) ? `
+                                    <button
+                                        class="customize-btn"
+                                        data-category="${categoryIndex}"
+                                        data-item="${itemIndex}"
+                                    >
+                                        ✨ Customize
+                                    </button>
+                                ` : `
+                                    <button
+                                        class="add-cart-btn"
+                                        data-category="${categoryIndex}"
+                                        data-item="${itemIndex}"
+                                    >
+                                        + Add
+                                    </button>
+                                `}
 
                             </div>
 
@@ -1769,6 +2349,9 @@
                         <h4>${item.name}</h4>
 
                         <small>${item.portion} · ₹${item.price} each</small>
+                        ${item.extras && item.extras.length ? `<small class="cart-custom-details">Extras: ${item.extras.map(extra => `${extra.name} (+₹${extra.price})`).join(", ")}</small>` : ""}
+                        ${item.spice ? `<small class="cart-custom-details">Spice: ${item.spice}</small>` : ""}
+                        ${item.notes ? `<small class="cart-custom-details">Note: ${item.notes}</small>` : ""}
 
                     </div>
 
@@ -1902,6 +2485,105 @@ function goToCart() {
         });
 
 
+        // ================= CUSTOMIZE FOOD AND ADD TO CART =================
+
+        menuContent.addEventListener("click", function(event) {
+            const button = event.target.closest(".customize-btn");
+            if (!button) return;
+
+            const category = menuData[Number(button.dataset.category)];
+            const item = category.items[Number(button.dataset.item)];
+            const select = button.parentElement.querySelector(".portion-select");
+            const selected = select.options[select.selectedIndex];
+            const portion = selected.value === "single" ? "Regular" : selected.value;
+            const basePrice = Number(selected.dataset.price);
+            const options = getCustomizationOptions(item[0]) || [];
+
+            pendingCustomizedItem = {
+                category: category.category,
+                name: item[0],
+                portion,
+                basePrice
+            };
+
+            document.getElementById("customizeFoodName").textContent = item[0];
+            document.getElementById("customizeBasePrice").textContent =
+                `${portion} Base Price: ₹${basePrice}`;
+
+            customizeOptions.innerHTML = options.map((option, index) => `
+                <div class="customize-option">
+                    <label for="customExtra${index}">${option.name}</label>
+                    <span>+₹${option.price}</span>
+                    <input type="checkbox" id="customExtra${index}"
+                        value="${option.name}" data-price="${option.price}">
+                </div>
+            `).join("");
+
+            customizeSpice.value = "Medium";
+            customizeNotes.value = "";
+            updateCustomizationTotal();
+
+            customizeModal.classList.add("active");
+            customizeModal.setAttribute("aria-hidden", "false");
+        });
+
+        customizeOptions.addEventListener("change", updateCustomizationTotal);
+
+        document.getElementById("closeCustomizeModal").addEventListener("click", closeCustomizationPopup);
+
+        customizeModal.addEventListener("click", function(event) {
+            if (event.target === customizeModal) closeCustomizationPopup();
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape" && customizeModal.classList.contains("active")) {
+                closeCustomizationPopup();
+            }
+        });
+
+        document.getElementById("confirmCustomize").addEventListener("click", function() {
+            if (!pendingCustomizedItem) return;
+
+            const extras = [...customizeOptions.querySelectorAll("input:checked")].map(input => ({
+                name: input.value,
+                price: Number(input.dataset.price)
+            }));
+
+            const spice = customizeSpice.value;
+            const notes = customizeNotes.value.trim();
+            const extraTotal = extras.reduce((sum, extra) => sum + extra.price, 0);
+            const finalPrice = pendingCustomizedItem.basePrice + extraTotal;
+
+            const key = [
+                pendingCustomizedItem.category,
+                pendingCustomizedItem.name,
+                pendingCustomizedItem.portion,
+                extras.map(extra => extra.name).join(","),
+                spice,
+                notes
+            ].join("|");
+
+            const existing = cart.find(cartItem => cartItem.key === key);
+
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    key,
+                    name: pendingCustomizedItem.name,
+                    portion: pendingCustomizedItem.portion,
+                    price: finalPrice,
+                    extras,
+                    spice,
+                    notes,
+                    quantity: 1
+                });
+            }
+
+            renderCart();
+            closeCustomizationPopup();
+        });
+
 
         // ================= CART QUANTITY CONTROLS =================
 
@@ -2022,6 +2704,18 @@ function goToCart() {
                 message += `${index + 1}. ${item.name} (${item.portion})\n`;
 
                 message += `Qty: ${item.quantity} x ₹${item.price} = ₹${item.price * item.quantity}\n`;
+
+                if (item.extras && item.extras.length) {
+                    message += `Extras: ${item.extras.map(extra => `${extra.name} (+₹${extra.price})`).join(", ")}\n`;
+                }
+
+                if (item.spice) {
+                    message += `Spice Level: ${item.spice}\n`;
+                }
+
+                if (item.notes) {
+                    message += `Special Instructions: ${item.notes}\n`;
+                }
 
             });
 
@@ -2291,6 +2985,136 @@ function goToCart() {
             searchMessage.textContent = "";
 
         });
+
+
+
+
+
+
+
+        // ==============================
+// FOOD PROMOTIONAL SLIDER
+// ==============================
+
+const promoSlides = document.querySelectorAll(".promo-slide");
+const promoDots = document.querySelectorAll(".promo-dot");
+
+const promoPrev = document.getElementById("promoPrev");
+const promoNext = document.getElementById("promoNext");
+
+let currentPromo = 0;
+let promoTimer;
+
+
+// SHOW SELECTED BANNER
+
+function showPromo(index) {
+
+    promoSlides[currentPromo].classList.remove("active");
+    promoDots[currentPromo].classList.remove("active");
+
+    currentPromo = (index + promoSlides.length) % promoSlides.length;
+
+    promoSlides[currentPromo].classList.add("active");
+    promoDots[currentPromo].classList.add("active");
+
+}
+
+
+// NEXT BANNER
+
+function nextPromo() {
+    showPromo(currentPromo + 1);
+}
+
+
+// PREVIOUS BANNER
+
+function previousPromo() {
+    showPromo(currentPromo - 1);
+}
+
+
+// AUTOMATIC SLIDING
+
+function startPromoTimer() {
+
+    clearInterval(promoTimer);
+
+    promoTimer = setInterval(nextPromo, 5000);
+
+}
+
+
+// ARROW BUTTONS
+
+promoNext.addEventListener("click", function() {
+
+    nextPromo();
+    startPromoTimer();
+
+});
+
+promoPrev.addEventListener("click", function() {
+
+    previousPromo();
+    startPromoTimer();
+
+});
+
+
+// DOT BUTTONS
+
+promoDots.forEach((dot, index) => {
+
+    dot.addEventListener("click", function() {
+
+        showPromo(index);
+        startPromoTimer();
+
+    });
+
+});
+
+
+// MOBILE SWIPE FUNCTIONALITY
+
+const promoSlider = document.getElementById("promoSlider");
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+promoSlider.addEventListener("touchstart", function(event) {
+
+    touchStartX = event.changedTouches[0].screenX;
+
+}, { passive: true });
+
+
+promoSlider.addEventListener("touchend", function(event) {
+
+    touchEndX = event.changedTouches[0].screenX;
+
+    const swipeDistance = touchStartX - touchEndX;
+
+    if (Math.abs(swipeDistance) > 50) {
+
+        if (swipeDistance > 0) {
+            nextPromo();
+        } else {
+            previousPromo();
+        }
+
+        startPromoTimer();
+
+    }
+
+}, { passive: true });
+
+
+// START SLIDER
+
+startPromoTimer();
 
 
     </script>
