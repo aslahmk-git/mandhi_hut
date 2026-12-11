@@ -482,6 +482,46 @@
             transform: translate(-50%, 0);
         }
 
+        /* ADD TO CART BUTTON ANIMATION */
+
+.added-pop {
+    animation: addedButtonPop 0.4s ease;
+}
+
+@keyframes addedButtonPop {
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* CART TOAST ANIMATION */
+
+.cart-toast.show {
+    animation: cartToastPop 0.4s ease;
+}
+
+@keyframes cartToastPop {
+    0% {
+        transform: translate(-50%, 25px) scale(0.94);
+    }
+
+    70% {
+        transform: translate(-50%, -4px) scale(1.02);
+    }
+
+    100% {
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
 
         /* ================= DELIVERY / PICKUP ================= */
 
@@ -719,7 +759,7 @@
 .promo-content h2 {
     color: #FFF8EE;
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 42px;
+    font-size: 36px;
     line-height: 1.2;
     margin-bottom: 15px;
 }
@@ -730,7 +770,7 @@
 
 .promo-content p {
     color: #c5c5c5;
-    font-size: 8px;
+    font-size: 20px;
     margin-bottom: 25px;
 }
 
@@ -828,6 +868,64 @@
 }
 
 
+/* ================= PORTION SELECTION DESIGN ================= */
+
+.customize-portion {
+    margin: 22px 0;
+    padding: 16px;
+    background: #101827;
+    border: 1px solid rgba(232, 165, 75, 0.3);
+    border-radius: 12px;
+}
+
+.customize-portion label {
+    display: block;
+    color: #E8A54B;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#customizePortion {
+    width: 100%;
+    padding: 13px 15px;
+    background: #080E1B;
+    color: #FFF8EE;
+    border: 1px solid #B88746;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#customizePortion:hover,
+#customizePortion:focus {
+    border-color: #E8A54B;
+    box-shadow: 0 0 10px rgba(232, 165, 75, 0.2);
+}
+
+#customizePortion option {
+    background: #101827;
+    color: #FFF8EE;
+    padding: 10px;
+}
+
+/* Base Price Display */
+
+.customize-base-price {
+    background: rgba(232, 165, 75, 0.08);
+    border-left: 4px solid #E8A54B;
+    padding: 12px 15px;
+    border-radius: 6px;
+    color: #E8DFD0;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+
 /* MOBILE RESPONSIVE */
 
 @media (max-width: 600px) {
@@ -864,7 +962,7 @@
     }
 
     .promo-content h2 {
-        font-size: 27px;
+        font-size: 24px;
     }
 
     .promo-content p {
@@ -1523,7 +1621,7 @@
             <div class="promo-content">
                 <span class="promo-tag">🔥 MANDHI HUT SPECIAL</span>
 
-                <h2>Diet Tomorrow,<br><span>Honey Today!</span> 😂</h2>
+                <h2>ഡയറ്റ് നാളെ,<br><span>ഇന്ന് കുറച്ച് തേൻ ആകാം!</span> 😂</h2>
 
                 <p>ഡയറ്റ് കുറച്ച് നേരം മാറ്റി വെച്ചോ... ഈ തേൻ കണ്ടാൽ പിന്നെ കൺട്രോൾ കിട്ടില്ല!</p>
 
@@ -1543,7 +1641,7 @@
             <div class="promo-content">
                 <span class="promo-tag">🍗 POROTTA LOVERS</span>
 
-                <h2>Warning!<br><span>Highly Addictive Porotta!</span> 🔥</h2>
+                <h2>ജാഗ്രത!<br><span>കഴിച്ചാൽ പിന്നെ നിർത്താൻ കഴിയില്ല!</span> 🔥</h2>
 
                 <p>ഒരു കടിയിൽ നിർത്താമെന്ന് കരുതണ്ട... പിന്നെ പറഞ്ഞില്ലെന്ന് വേണ്ട!</p>
 
@@ -1563,7 +1661,7 @@
             <div class="promo-content">
                 <span class="promo-tag">😋 With Beef</span>
 
-                <h2>Mood Off?<br><span>Nool Porotta On!</span> ❤️</h2>
+                <h2>മൂഡ് ഓഫ്?<br><span>നൂൽ പൊറോട്ട ഓൺ!</span> ❤️</h2>
 
                 <p>നൂൽ പൊറോട്ട റെഡി! വയറും നിറയും, മനസ്സും നിറയും... 
                     പിന്നെ സന്തോഷത്തിന് വേറെ എന്ത് വേണം?</p>
@@ -1584,7 +1682,7 @@
             <div class="promo-content">
                 <span class="promo-tag">❤️ MADE WITH LOVE</span>
 
-                <h2>Stop Scrolling,<br><span>Start Eating!</span> 🤤</h2>
+                <h2>സ്ക്രോളിംഗ് നിർത്തൂ,<br><span>കഴിക്കാൻ തുടങ്ങൂ!</span> 🤤</h2>
 
                 <p>കൊതിയാവുന്നുണ്ടോ മക്കളേ? ഒരു ഓർഡർ അങ്ങോട്ട് ഇട്ടാൽ മതി, സാധനം വീട്ടിലെത്തും!</p>
 
@@ -1836,8 +1934,6 @@
             <div id="cartToast" class="cart-toast">
 
                 🛒 Item added successfully!
-                <br>
-                Go to the bottom of the page to view your orders.
 
             </div>
 
@@ -1994,7 +2090,21 @@
             <button type="button" class="customize-close" id="closeCustomizeModal" aria-label="Close">&times;</button>
             <h2 id="customizeFoodName">Customize Your Food</h2>
             <p class="customize-subtitle">Make your food special! 😋</p>
-            <div class="customize-base-price" id="customizeBasePrice">Base Price: ₹0</div>
+            <!-- PORTION SELECTION -->
+<div class="customize-portion">
+    <label for="customizePortion">🍗 Choose Portion Size</label>
+
+    <select id="customizePortion">
+        <option value="Quarter">Quarter</option>
+        <option value="Half">Half</option>
+        <option value="3/4">3/4</option>
+        <option value="Full">Full</option>
+    </select>
+</div>
+
+<div class="customize-base-price" id="customizeBasePrice">
+    Base Price: ₹0
+</div>
             <div class="customize-options" id="customizeOptions"></div>
             <div class="customize-spice">
                 <label for="customizeSpice">🌶️ Choose Spice Level</label>
@@ -2006,7 +2116,7 @@
             </div>
             <div class="customize-notes">
                 <label for="customizeNotes">📝 Special Instructions</label>
-                <textarea id="customizeNotes" placeholder="Example: Less spicy, no onion, extra sauce..."></textarea>
+                <textarea id="customizeNotes" placeholder="Example: Chicken cutting, Less spicy, extra sauce..."></textarea>
             </div>
             <div class="customize-total" id="customizeTotal">Total: ₹0</div>
             <button type="button" class="confirm-customize-btn" id="confirmCustomize">Add Customized Item to Cart</button>
@@ -2149,7 +2259,6 @@
             if (name.includes("mandhi")) {
                 return [
                     { name: "Extra Rice", price: 0 },
-                    { name: "Extra Chicken", price: 100 },
                     { name: "Extra Mayonnaise", price: 0 },
                     { name: "Salad", price: 0 }
                 ];
@@ -2170,18 +2279,30 @@
 
         const customizeModal = document.getElementById("customizeModal");
         const customizeOptions = document.getElementById("customizeOptions");
+        const customizePortion = document.getElementById("customizePortion");
         const customizeSpice = document.getElementById("customizeSpice");
         const customizeNotes = document.getElementById("customizeNotes");
 
         function updateCustomizationTotal() {
-            if (!pendingCustomizedItem) return;
 
-            const extraTotal = [...customizeOptions.querySelectorAll("input:checked")]
-                .reduce((sum, input) => sum + Number(input.dataset.price), 0);
+    if (!pendingCustomizedItem) return;
 
-            document.getElementById("customizeTotal").textContent =
-                `Total: ₹${pendingCustomizedItem.basePrice + extraTotal}`;
-        }
+    const selectedPortion =
+        customizePortion.options[customizePortion.selectedIndex];
+
+    const basePrice = Number(selectedPortion.dataset.price);
+
+    const extraTotal = [...customizeOptions.querySelectorAll("input:checked")]
+        .reduce((sum, input) => sum + Number(input.dataset.price), 0);
+
+    const finalTotal = basePrice + extraTotal;
+
+    document.getElementById("customizeBasePrice").textContent =
+        `${selectedPortion.value} Portion Price: ₹${basePrice}`;
+
+    document.getElementById("customizeTotal").textContent =
+        `Total Amount: ₹${finalTotal}`;
+}
 
         function closeCustomizationPopup() {
             customizeModal.classList.remove("active");
@@ -2273,7 +2394,7 @@
                                         data-category="${categoryIndex}"
                                         data-item="${itemIndex}"
                                     >
-                                        ✨ Customize
+                                        📲 Order
                                     </button>
                                 ` : `
                                     <button
@@ -2348,7 +2469,7 @@
 
                         <h4>${item.name}</h4>
 
-                        <small>${item.portion} · ₹${item.price} each</small>
+                        <small>${item.portion} Portion · ₹${item.price} each</small>
                         ${item.extras && item.extras.length ? `<small class="cart-custom-details">Extras: ${item.extras.map(extra => `${extra.name} (+₹${extra.price})`).join(", ")}</small>` : ""}
                         ${item.spice ? `<small class="cart-custom-details">Spice: ${item.spice}</small>` : ""}
                         ${item.notes ? `<small class="cart-custom-details">Note: ${item.notes}</small>` : ""}
@@ -2476,11 +2597,24 @@ function goToCart() {
 
 
             renderCart();
-            
 
-            button.textContent = "✓ Added";
+button.textContent = "✓ Added";
 
-            setTimeout(() => button.textContent = "+ Add", 900);
+button.classList.remove("added-pop");
+
+void button.offsetWidth;
+
+button.classList.add("added-pop");
+
+showCartToast(`${item[0]} added to your cart!`);
+
+setTimeout(() => {
+
+    button.textContent = "+ Add";
+
+    button.classList.remove("added-pop");
+
+}, 900);
 
         });
 
@@ -2506,6 +2640,11 @@ function goToCart() {
                 basePrice
             };
 
+            // Copy the actual portion options and prices from the food card.
+            // This prevents undefined prices (NaN) in the customization popup.
+            customizePortion.innerHTML = select.innerHTML;
+            customizePortion.selectedIndex = select.selectedIndex;
+
             document.getElementById("customizeFoodName").textContent = item[0];
             document.getElementById("customizeBasePrice").textContent =
                 `${portion} Base Price: ₹${basePrice}`;
@@ -2528,6 +2667,20 @@ function goToCart() {
         });
 
         customizeOptions.addEventListener("change", updateCustomizationTotal);
+
+        // Update the selected portion and its price when the customer changes size.
+        customizePortion.addEventListener("change", function() {
+            if (!pendingCustomizedItem) return;
+
+            const selectedPortion = customizePortion.options[customizePortion.selectedIndex];
+            const selectedPrice = Number(selectedPortion.dataset.price);
+
+            pendingCustomizedItem.portion =
+                selectedPortion.value === "single" ? "Regular" : selectedPortion.value;
+            pendingCustomizedItem.basePrice = selectedPrice;
+
+            updateCustomizationTotal();
+        });
 
         document.getElementById("closeCustomizeModal").addEventListener("click", closeCustomizationPopup);
 
@@ -2580,8 +2733,13 @@ function goToCart() {
                 });
             }
 
-            renderCart();
+            const addedFoodName = pendingCustomizedItem.name;
+
+        renderCart();
+
             closeCustomizationPopup();
+
+            showCartToast(`✨ ${addedFoodName} added to your cart!`);
         });
 
 
